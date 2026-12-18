@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hand to Hand Ceylon — Together, We Lift Sri Lanka</title>
+  <meta name="description" content="Hand to Hand Ceylon is a Sri Lankan charity connecting kind hearts with communities in need — education, healthcare, disaster relief and more." />
+  <link rel="icon" href="H2HLogo.jpeg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- Reusable tiny orange (fruit) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="orange" viewBox="0 0 40 40">
+        <circle cx="20" cy="22" r="15" fill="#F7931E"/>
+        <circle cx="15" cy="17" r="4" fill="#FFB866" opacity=".7"/>
+        <path d="M20 7c0-3 1-5 3-6" stroke="#6b4a2b" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <path d="M21 7c4-4 10-3 12 0-4 3-9 3-12 0z" fill="#4c9a3f"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- ============ NAV ============ -->
+  <header class="nav" id="nav">
+    <div class="container nav__inner">
+      <a href="#home" class="nav__logo" aria-label="Hand to Hand Ceylon home">
+        <img src="H2HLogo.jpeg" alt="Hand to Hand Ceylon logo" />
+      </a>
+
+      <nav class="nav__links" id="navLinks">
+        <a href="#home">Home</a>
+        <a href="#about">About Us</a>
+        <a href="#how">How It Works</a>
+        <a href="#campaigns">Campaigns</a>
+        <a href="#contact">Contact Us</a>
+      </nav>
+
+      <div class="nav__social">
+        <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M14 8h3V4h-3c-2.8 0-4 1.8-4 4.5V11H7v4h3v9h4v-9h3l1-4h-4V8.8c0-.5.3-.8 1-.8z"/></svg></a>
+        <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+        <a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24"><path d="M23 7.5s-.2-1.7-1-2.4c-.9-1-1.9-1-2.4-1C16.3 4 12 4 12 4s-4.3 0-7.6.1c-.5.1-1.5.1-2.4 1-.7.7-1 2.4-1 2.4S1 9.4 1 11.4v1.8c0 1.9.2 3.9.2 3.9s.2 1.7 1 2.4c.9 1 2.1.9 2.6 1 1.9.2 7.2.2 7.2.2s4.3 0 7.6-.2c.5-.1 1.5-.1 2.4-1 .7-.7 1-2.4 1-2.4s.2-1.9.2-3.9v-1.8c0-1.9-.2-3.9-.2-3.9zM9.7 15.5V8.8l6.5 3.4-6.5 3.3z"/></svg></a>
+        <a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.2c0-1.3 0-2.9-1.8-2.9s-2 1.4-2 2.8V21h-4z"/></svg></a>
+      </div>
+
+      <button class="nav__toggle" id="navToggle" aria-label="Open menu"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============ HERO ============ -->
+    <section class="hero container" id="home">
+      <div class="hero__media reveal">
+        <svg class="tiny-orange tiny-orange--a" aria-hidden="true"><use href="#orange"/></svg>
+        <div class="photo hero__photo">
+          <img src="https://images.unsplash.com/photo-1532629345422-7515f3d16bb6?auto=format&fit=crop&w=1000&q=80" alt="Two hands reaching for each other" onerror="this.remove()" />
+        </div>
+        <div class="hero__card">
+          <div class="hero__card-top">
+            <span class="pill"><i class="dot"></i><span><span data-count="97">0</span>% Funded</span></span>
+            <strong class="hero__amount">Rs. <span data-count="9807109" data-format="lkr">0</span></strong>
+          </div>
+          <div class="hero__card-body">
+            <div class="photo hero__thumb">
+              <img src="https://images.unsplash.com/photo-1497486751825-1233686d5d80?auto=format&fit=crop&w=500&q=80" alt="Smiling children" onerror="this.remove()" />
+            </div>
+            <div>
+              <p class="hero__card-title">Your Kindness Creates Real Change</p>
+              <a href="#donate" class="btn btn--dark btn--sm">Donate Now</a>
+            </div>
+          </div>
+          <div class="bar"><span style="--w:97%"></span></div>
+        </div>
+      </div>
+
+      <div class="hero__content">
+        <span class="pill reveal"><i class="dot"></i>Sri Lankan Charity Platform</span>
+        <h1 class="hero__title reveal">Be the Hand That Helps <span class="accent">Someone</span> Rise</h1>
+        <p class="hero__text reveal">Hand to Hand Ceylon connects kind hearts with families, schools and villages across Sri Lanka. Every rupee goes straight into the hands that need it most — transparently, and with love.</p>
+        <div class="hero__actions reveal">
+          <a href="#campaigns" class="btn btn--dark">See Campaigns</a>
+          <a href="#volunteer" class="btn btn--outline">Become a Volunteer</a>
+        </div>
+
+        <div class="hero__cats reveal">
+          <span class="pill"><i class="dot"></i>Category</span>
+          <ul class="cats">
+            <li>Children &amp; Education</li><li class="hash">#</li>
+            <li>Medical &amp; Health</li><li class="hash">#</li>
+            <li>Disaster Relief</li><li class="hash">#</li>
+            <li>Elderly Care</li><li class="hash">#</li>
+            <li>Rural Development</li><li class="hash">#</li>
+            <li>Animal Welfare</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ STATS STRIP ============ -->
+    <section class="stats container reveal">
+      <div class="stat"><strong data-count="12500" data-suffix="+">0</strong><span>Lives touched</span></div>
+      <div class="stat"><strong data-count="85" data-suffix="+">0</strong><span>Campaigns completed</span></div>
+      <div class="stat"><strong data-count="25">0</strong><span>Districts reached</span></div>
+      <div class="stat"><strong data-count="600" data-suffix="+">0</strong><span>Active volunteers</span></div>
+    </section>
+
+    <!-- ============ WHY CHOOSE ============ -->
+    <section class="why container" id="about">
+      <div class="section-head">
+        <span class="pill reveal"><i class="dot"></i>Why Hand to Hand</span>
+        <h2 class="reveal">Join Thousands <br/>of Trusted Donors</h2>
+        <p class="reveal">We're a grassroots team of Sri Lankans who believe that when one hand reaches out, another always reaches back. Small acts, multiplied by many, change whole communities.</p>
+      </div>
+
+      <div class="why__grid">
+        <article class="why__card why__card--dark reveal">
+          <svg class="tiny-orange tiny-orange--b" aria-hidden="true"><use href="#orange"/></svg>
+          <h3>Giving Made Simple, Secure, and Meaningful</h3>
+          <p>Donate in seconds by card, bank transfer or eZ Cash. You get a receipt and progress updates for every campaign you support.</p>
+          <a href="#donate" class="btn btn--orange btn--sm">Start Giving</a>
+        </article>
+        <article class="why__card reveal">
+          <div class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 20h18M6 16v-5M11 16V7M16 16v-8M21 4l-5 4-5-3-5 4"/></svg></div>
+          <h3>Impactful Causes Across Communities</h3>
+          <p>From the hill country to the coast, we work with local leaders to fund what each village actually needs.</p>
+        </article>
+        <article class="why__card reveal">
+          <div class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
+          <h3>Trusted &amp; Transparent, Rupee for Rupee</h3>
+          <p>Every campaign publishes receipts, photos and spending reports so you can see exactly where your gift went.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ STORY ============ -->
+    <section class="story" id="how">
+      <div class="container story__inner">
+        <div class="story__text">
+          <span class="pill reveal"><i class="dot"></i>How It Works</span>
+          <h2 class="reveal">Generosity That Travels <br/>Hand to Hand</h2>
+          <ol class="steps">
+            <li class="reveal"><span>01</span><div><h4>Choose a cause</h4><p>Browse verified campaigns from communities across the island.</p></div></li>
+            <li class="reveal"><span>02</span><div><h4>Give what you can</h4><p>One-time or monthly — every amount, big or small, makes a difference.</p></div></li>
+            <li class="reveal"><span>03</span><div><h4>See the change</h4><p>Get photo updates and reports as your help reaches real people.</p></div></li>
+          </ol>
+        </div>
+        <div class="story__stack reveal">
+          <div class="photo stack stack--3"><img src="https://images.unsplash.com/photo-1542810634-71277d95dcbb?auto=format&fit=crop&w=700&q=80" alt="" onerror="this.remove()" /></div>
+          <div class="photo stack stack--2"><img src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=700&q=80" alt="" onerror="this.remove()" /></div>
+          <div class="photo stack stack--1"><img src="https://images.unsplash.com/photo-1509099836639-18ba1795216d?auto=format&fit=crop&w=800&q=80" alt="A smiling child" onerror="this.remove()" /></div>
+          <svg class="tiny-orange tiny-orange--c" aria-hidden="true"><use href="#orange"/></svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CAMPAIGNS ============ -->
+    <section class="campaigns container" id="campaigns">
+      <div class="section-head section-head--row">
+        <div>
+          <span class="pill reveal"><i class="dot"></i>Active Campaigns</span>
+          <h2 class="reveal">Make a Difference <br/>Where It's Needed Most</h2>
+        </div>
+        <div class="slider-btns reveal">
+          <button class="circle-btn" data-dir="-1" aria-label="Previous"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+          <button class="circle-btn circle-btn--dark" data-dir="1" aria-label="Next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        </div>
+      </div>
+
+      <div class="campaigns__track" id="campaignTrack">
+        <article class="campaign reveal">
+          <div class="photo campaign__photo">
+            <img src="https://images.unsplash.com/photo-1576765608535-5f04d1e3f289?auto=format&fit=crop&w=800&q=80" alt="" onerror="this.remove()" />
+            <span class="tag">Days Left : 28</span>
+            <div class="campaign__progress">
+              <div class="campaign__nums"><span><small>Raised</small>Rs. 660,800</span><span><small>Target</small>Rs. 890,000</span></div>
+              <div class="bar"><span style="--w:74%"></span></div>
+            </div>
+          </div>
+          <h3>Medical Assistance for Rural Families in Monaragala</h3>
+          <a href="#donate" class="link-arrow">Donate now →</a>
+        </article>
+
+        <article class="campaign reveal">
+          <div class="photo campaign__photo">
+            <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=800&q=80" alt="" onerror="this.remove()" />
+            <span class="tag">Days Left : 15</span>
+            <div class="campaign__progress">
+              <div class="campaign__nums"><span><small>Raised</small>Rs. 412,500</span><span><small>Target</small>Rs. 500,000</span></div>
+              <div class="bar"><span style="--w:82%"></span></div>
+            </div>
+          </div>
+          <h3>School Supplies for 300 Children in the Hill Country</h3>
+          <a href="#donate" class="link-arrow">Donate now →</a>
+        </article>
+
+        <article class="campaign reveal">
+          <div class="photo campaign__photo">
+            <img src="https://images.unsplash.com/photo-1593113598332-cd288d649433?auto=format&fit=crop&w=800&q=80" alt="" onerror="this.remove()" />
+            <span class="tag">Days Left : 9</span>
+            <div class="campaign__progress">
+              <div class="campaign__nums"><span><small>Raised</small>Rs. 1,120,000</span><span><small>Target</small>Rs. 2,000,000</span></div>
+              <div class="bar"><span style="--w:56%"></span></div>
+            </div>
+          </div>
+          <h3>Flood Relief Dry Rations for Families in Ratnapura</h3>
+          <a href="#donate" class="link-arrow">Donate now →</a>
+        </article>
+
+        <article class="campaign reveal">
+          <div class="photo campaign__photo">
+            <img src="https://images.unsplash.com/photo-1559027615-cd4628902d4a?auto=format&fit=crop&w=800&q=80" alt="" onerror="this.remove()" />
+            <span class="tag">Days Left : 40</span>
+            <div class="campaign__progress">
+              <div class="campaign__nums"><span><small>Raised</small>Rs. 98,000</span><span><small>Target</small>Rs. 350,000</span></div>
+              <div class="bar"><span style="--w:28%"></span></div>
+            </div>
+          </div>
+          <h3>Warm Meals &amp; Care for Elders in Elders' Homes</h3>
+          <a href="#donate" class="link-arrow">Donate now →</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ TESTIMONIAL ============ -->
+    <section class="testimonial container">
+      <div class="testimonial__card reveal">
+        <span class="quote-mark">“</span>
+        <span class="pill"><i class="dot"></i>Kind Words</span>
+        <blockquote id="quoteText">“When the floods took our home, Hand to Hand Ceylon was there within two days with food, clothes and school books for my children. We will never forget it.”</blockquote>
+        <div class="testimonial__foot">
+          <div>
+            <strong id="quoteName">Kumari Perera</strong>
+            <small id="quoteRole">Mother of three, Ratnapura</small>
+          </div>
+          <div class="stars">★ ★ ★ ★ ★</div>
+        </div>
+        <div class="quote-dots" id="quoteDots"></div>
+      </div>
+    </section>
+
+    <!-- ============ CTA ============ -->
+    <section class="cta container" id="donate">
+      <div class="cta__inner reveal">
+        <svg class="tiny-orange tiny-orange--d" aria-hidden="true"><use href="#orange"/></svg>
+        <svg class="tiny-orange tiny-orange--e" aria-hidden="true"><use href="#orange"/></svg>
+        <h2>One Hand Reaches Out. <br/>Another Reaches Back.</h2>
+        <p>Choose an amount and make someone's day a little brighter.</p>
+        <div class="amounts" id="amounts">
+          <button>Rs. 1,000</button>
+          <button class="active">Rs. 2,500</button>
+          <button>Rs. 5,000</button>
+          <button>Rs. 10,000</button>
+        </div>
+        <div class="hero__actions" id="volunteer">
+          <a href="#contact" class="btn btn--orange">Donate <span id="amountLabel">Rs. 2,500</span></a>
+          <a href="#contact" class="btn btn--outline-light">Join as Volunteer</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer" id="contact">
+    <div class="container footer__grid">
+      <div class="footer__brand">
+        <div class="footer__logo"><img src="H2HLogo.jpeg" alt="Hand to Hand Ceylon" /></div>
+        <p>Together, hand in hand, we lift Sri Lanka — one family, one school, one village at a time.</p>
+      </div>
+      <div>
+        <h4>Menu</h4>
+        <a href="#about">About Us</a>
+        <a href="#how">How It Works</a>
+        <a href="#campaigns">Campaigns</a>
+        <a href="#volunteer">Volunteer</a>
+      </div>
+      <div>
+        <h4>Causes</h4>
+        <a href="#campaigns">Education</a>
+        <a href="#campaigns">Healthcare</a>
+        <a href="#campaigns">Disaster Relief</a>
+        <a href="#campaigns">Elderly Care</a>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <p>Colombo, Sri Lanka</p>
+        <a href="mailto:hello@handtohandceylon.lk">hello@handtohandceylon.lk</a>
+        <a href="tel:+94770000000">+94 77 000 0000</a>
+      </div>
+    </div>
+    <div class="container footer__bottom">
+      <span>© <span id="year"></span> Hand to Hand Ceylon. All rights reserved.</span>
+      <span class="footer__made">Made with <svg class="tiny-orange tiny-orange--inline" aria-hidden="true"><use href="#orange"/></svg> in Sri Lanka</span>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
