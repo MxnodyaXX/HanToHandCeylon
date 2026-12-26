@@ -18,6 +18,7 @@ export const navLinks = [
 ];
 
 export const images = {
+  heroWide: u("1488521787991-ed7bbaae773c", 2000),
   heroKids: u("1497486751825-1233686d5d80", 700),
   heroPacking: u("1593113598332-cd288d649433", 700),
   heroChild: u("1509099836639-18ba1795216d", 800),
@@ -48,17 +49,23 @@ export const stats = [
 ];
 
 export const campaigns = [
-  { title: "Rs. 1,000 – Give a Book", text: "Gift school books to a child in the hill country.", raised: 412500, goal: 500000, img: u("1503676260728-1c00da094a0b", 800) },
-  { title: "Rs. 2,500 – Feed a Family", text: "A month of dry rations for a family in Ratnapura.", raised: 1120000, goal: 2000000, img: u("1593113598332-cd288d649433", 800) },
-  { title: "Rs. 5,000 – Heal a Life", text: "Medicine and clinic visits for rural families in Monaragala.", raised: 660800, goal: 890000, img: u("1576765608535-5f04d1e3f289", 800) },
-  { title: "Rs. 10,000 – Build a Classroom", text: "Help repair and furnish a village school classroom.", raised: 310000, goal: 1000000, img: u("1542810634-71277d95dcbb", 800) },
+  { tag: "Education", title: "Rs. 1,000 – Give a Book", text: "Gift school books to a child in the hill country.", raised: 412500, goal: 500000, img: u("1503676260728-1c00da094a0b", 800) },
+  { tag: "Food Relief", title: "Rs. 2,500 – Feed a Family", text: "A month of dry rations for a family in Ratnapura.", raised: 1120000, goal: 2000000, img: u("1593113598332-cd288d649433", 800) },
+  { tag: "Healthcare", title: "Rs. 5,000 – Heal a Life", text: "Medicine and clinic visits for rural families in Monaragala.", raised: 660800, goal: 890000, img: u("1576765608535-5f04d1e3f289", 800) },
+  { tag: "Schools", title: "Rs. 10,000 – Build a Classroom", text: "Help repair and furnish a village school classroom.", raised: 310000, goal: 1000000, img: u("1542810634-71277d95dcbb", 800) },
 ];
 
 export const gallery = [
-  u("1488521787991-ed7bbaae773c", 1000),
-  u("1497486751825-1233686d5d80", 700),
-  u("1509099836639-18ba1795216d", 700),
-  u("1542810634-71277d95dcbb", 900),
+  { img: u("1488521787991-ed7bbaae773c", 900), title: "Food Drive", place: "Kandy" },
+  { img: u("1497486751825-1233686d5d80", 700), title: "Back to School", place: "Badulla" },
+  { img: u("1509099836639-18ba1795216d", 700), title: "Flood Relief", place: "Ratnapura" },
+  { img: u("1542810634-71277d95dcbb", 800), title: "Health Camp", place: "Monaragala" },
+];
+
+export const trustPoints = [
+  { title: "100% Transparent", text: "Every rupee is tracked and reported, with receipts and photos for each campaign." },
+  { title: "Local Volunteers", text: "Our teams live in the communities they serve, across 25 districts." },
+  { title: "Real Updates", text: "You get photo updates and spending reports as your help reaches people." },
 ];
 
 export const testimonials = [

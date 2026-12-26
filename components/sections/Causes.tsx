@@ -3,6 +3,8 @@
 import { useRef } from "react";
 import { motion } from "motion/react";
 import { campaigns, lkr } from "@/data/site";
+import { pillShape } from "@/lib/shapes";
+import { Notched } from "@/components/ui/Notched";
 import { Bar, Photo, Reveal, Stagger, TiltItem, useMagnetic } from "@/components/ui/motion";
 
 function RoundBtn({ dir, onClick, orange }: { dir: 1 | -1; onClick: () => void; orange?: boolean }) {
@@ -55,9 +57,14 @@ export function Causes() {
               const pct = Math.round((c.raised / c.goal) * 100);
               return (
                 <TiltItem className="cause" key={c.title}>
-                  <Photo src={c.img} className="cause__img" sizes="380px">
-                    <span className="cause__pct">{pct}%</span>
-                  </Photo>
+                  <div className="card-media">
+                    <Notched shape={pillShape} className="card-notch">
+                      <Photo src={c.img} className="cause__img" sizes="380px">
+                        <span className="cause__pct">{pct}%</span>
+                      </Photo>
+                    </Notched>
+                    <span className="card-pill">{c.tag}</span>
+                  </div>
                   <h3>{c.title}</h3>
                   <p>{c.text}</p>
                   <Bar percent={pct} />

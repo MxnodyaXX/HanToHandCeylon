@@ -22,20 +22,22 @@ export function Reveal({
   children,
   className,
   delay = 0,
-  y = 28,
+  y = 40,
+  x = 0,
 }: {
   children: ReactNode;
   className?: string;
   delay?: number;
   y?: number;
+  x?: number;
 }) {
   return (
     <motion.div
       className={className}
-      initial={{ opacity: 0, y }}
-      whileInView={{ opacity: 1, y: 0 }}
+      initial={{ opacity: 0, y, x, filter: "blur(10px)" }}
+      whileInView={{ opacity: 1, y: 0, x: 0, filter: "blur(0px)" }}
       viewport={{ once: true, amount: 0.2 }}
-      transition={{ duration: 0.8, ease, delay }}
+      transition={{ duration: 0.9, ease, delay }}
     >
       {children}
     </motion.div>
@@ -44,8 +46,8 @@ export function Reveal({
 
 /* ---------- Staggered group ---------- */
 export const itemVariants: Variants = {
-  hidden: { opacity: 0, y: 34 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.8, ease } },
+  hidden: { opacity: 0, y: 44, filter: "blur(10px)" },
+  show: { opacity: 1, y: 0, filter: "blur(0px)", transition: { duration: 0.9, ease } },
 };
 
 export function Stagger({
@@ -123,14 +125,14 @@ export function Photo({
   alt = "",
   className = "",
   sizes = "(max-width: 768px) 100vw, 50vw",
-  priority = false,
+  preload = false,
   children,
 }: {
   src: string;
   alt?: string;
   className?: string;
   sizes?: string;
-  priority?: boolean;
+  preload?: boolean;
   children?: ReactNode;
 }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -154,7 +156,7 @@ export function Photo({
         viewport={{ once: true, amount: 0.15 }}
         transition={{ duration: 1.4, ease }}
       >
-        <Image src={src} alt={alt} fill sizes={sizes} priority={priority} className="ph__img" />
+        <Image src={src} alt={alt} fill sizes={sizes} preload={preload} className="ph__img" />
       </motion.div>
       {children}
     </motion.div>

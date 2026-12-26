@@ -138,21 +138,6 @@ h2 { font-size: clamp(2rem, 3.8vw, 3.1rem); }
 /* =========================================================
    HERO
    ========================================================= */
-.hero { display: grid; grid-template-columns: 1.05fr 1fr; gap: 3.5rem; padding-block: 2.5rem 6rem; align-items: center; }
-.split { font-size: clamp(2.5rem, 4.6vw, 3.9rem); margin: 1.3rem 0 1.5rem; }
-.split .line { display: block; overflow: hidden; padding-bottom: .1em; }
-.split .line > span { display: inline-block; }
-.hl { position: relative; color: var(--orange); white-space: nowrap; display: inline-flex; align-items: flex-start; }
-.hl__line {
-  position: absolute; left: 0; right: .7em; bottom: .04em; height: .09em;
-  background: var(--orange); border-radius: 9px; opacity: .35; transform-origin: left;
-}
-.hl__orange { display: inline-block; margin-left: .06em; margin-top: .05em; }
-.lead { color: var(--muted); max-width: 500px; font-size: 1.02rem; margin-bottom: 2.2rem; }
-.hero__meta { display: flex; gap: 3.5rem; align-items: flex-end; margin-top: 4rem; flex-wrap: wrap; }
-.donors { display: flex; align-items: center; gap: 1rem; }
-.donors strong { display: block; font-size: 1.9rem; font-weight: 500; line-height: 1; }
-.donors small, .follow small { color: var(--muted); font-size: .85rem; }
 .avatars { display: flex; }
 .avatars img, .avatars__plus {
   width: 42px; height: 42px; border-radius: 50%; object-fit: cover;
@@ -168,36 +153,6 @@ h2 { font-size: clamp(2rem, 3.8vw, 3.1rem); }
 }
 .follow__icons svg { width: 17px; height: 17px; }
 .follow__icons a.is-orange, .follow__icons a:hover { background: var(--orange); color: #fff; }
-
-.bento { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
-.bento__col { display: flex; flex-direction: column; gap: 1rem; }
-.bento__a { height: 270px; }
-.bento__c { height: 150px; }
-.bento__d { flex: 1; min-height: 270px; }
-.price-pill {
-  position: relative; display: flex; align-items: center; justify-content: center; gap: 1rem;
-  background: var(--orange); color: #fff; border-radius: 99px; padding: 1rem 1.4rem;
-}
-.price-pill::before {
-  content: ""; position: absolute; inset: 0; border-radius: inherit;
-  border: 2px solid var(--orange); animation: ring 2.4s ease-out infinite;
-}
-@keyframes ring { from { transform: scale(1); opacity: .7; } to { transform: scale(1.18, 1.5); opacity: 0; } }
-.price-pill strong { font-size: 1.7rem; font-weight: 600; letter-spacing: -.02em; }
-.price-pill span { font-size: .85rem; line-height: 1.2; }
-.journey {
-  position: relative; background: linear-gradient(150deg, var(--orange-2), var(--orange));
-  color: #fff; border-radius: var(--r); padding: 1.4rem 1.5rem; min-height: 180px; box-shadow: var(--shadow);
-}
-.journey__top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.3rem; }
-.journey__icon { width: 36px; height: 36px; border-radius: 8px; background: #fff; color: var(--orange); display: grid; place-items: center; }
-.journey__icon svg { width: 20px; height: 20px; animation: beat 1.6s ease-in-out infinite; }
-@keyframes beat { 0%,100% { transform: scale(1); } 15% { transform: scale(1.25); } 30% { transform: scale(1); } 45% { transform: scale(1.15); } }
-.journey__top a { display: flex; gap: .3rem; align-items: center; font-size: .85rem; }
-.journey__top a svg { width: 14px; height: 14px; }
-.journey h3 { font-size: 1.3rem; margin-bottom: .5rem; }
-.journey p { font-size: .82rem; opacity: .85; line-height: 1.4; }
-.tiny-orange--j { top: -12px; right: -10px; width: 30px; height: 30px; }
 
 /* =========================================================
    MARQUEE
@@ -269,7 +224,7 @@ h2 { font-size: clamp(2rem, 3.8vw, 3.1rem); }
 .causes__inner::-webkit-scrollbar { display: none; }
 .cause { scroll-snap-align: start; background: #fff; border-radius: var(--r); padding: .9rem .9rem 1.4rem; transition: box-shadow .35s; }
 .cause:hover { box-shadow: var(--shadow); }
-.cause__img { height: 250px; border-radius: 14px; margin-bottom: 1.2rem; }
+.cause__img { height: 250px; border-radius: 14px; }
 .cause__pct {
   position: absolute; top: 12px; right: 12px; z-index: 2;
   background: #fff; color: var(--orange-deep); font-weight: 700; font-size: .8rem;
@@ -302,25 +257,6 @@ h2 { font-size: clamp(2rem, 3.8vw, 3.1rem); }
    GALLERY
    ========================================================= */
 .gallery { padding-bottom: 7rem; }
-.gallery__grid {
-  display: grid; gap: 1rem; grid-template-columns: 1.4fr 1fr 1fr; grid-template-rows: 240px 240px;
-  grid-template-areas: "g1 g2 g3" "g1 g4 g5";
-}
-.g1 { grid-area: g1; } .g2 { grid-area: g2; } .g3 { grid-area: g3; } .g4 { grid-area: g4; } .g5 { grid-area: g5; }
-.g-ph { height: 100%; }
-.g-ph::after {
-  content: ""; position: absolute; inset: 0; z-index: 1;
-  background: linear-gradient(to top, rgba(226,84,27,.55), transparent 55%);
-  opacity: 0; transition: opacity .4s;
-}
-.g-ph:hover::after { opacity: 1; }
-.gallery__orange {
-  background: var(--orange); color: #fff; border-radius: var(--r);
-  padding: 1.6rem; display: flex; flex-direction: column; justify-content: flex-end;
-}
-.gallery__orange small { opacity: .8; }
-.gallery__orange h3 { font-size: 1.5rem; }
-.gallery__orange p { font-size: .88rem; opacity: .9; }
 
 /* =========================================================
    VOICES
@@ -342,19 +278,7 @@ h2 { font-size: clamp(2rem, 3.8vw, 3.1rem); }
    DONATE
    ========================================================= */
 .donate { padding-bottom: 6rem; }
-.donate__card {
-  position: relative; overflow: hidden; display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center;
-  background: var(--ink); color: #fff; border-radius: 28px; padding: 4rem;
-}
-.donate__card::after {
-  content: ""; position: absolute; width: 380px; height: 380px; border-radius: 50%;
-  background: var(--orange); filter: blur(120px); opacity: .45; right: -120px; top: -140px;
-  animation: blobMove 9s ease-in-out infinite alternate;
-}
 @keyframes blobMove { to { transform: translate(-260px, 220px) scale(1.2); } }
-.donate__card > * { position: relative; z-index: 1; }
-.donate__card h2 { margin: 1rem 0; }
-.donate__card p { color: #b9b9b9; }
 .donate__form { display: grid; gap: 1.4rem; justify-items: start; }
 .amounts { display: grid; grid-template-columns: repeat(2, 1fr); gap: .7rem; width: 100%; }
 .amounts button {
@@ -400,8 +324,7 @@ h2 { font-size: clamp(2rem, 3.8vw, 3.1rem); }
 @media (max-width: 1024px) {
   .nav__links { gap: 1.3rem; }
   .nav__contact { display: none; }
-  .hero { grid-template-columns: 1fr; }
-  .mission__head, .mission__grid, .voices__grid, .story__card, .donate__card { grid-template-columns: 1fr; }
+  .mission__head, .mission__grid, .voices__grid, .story__card { grid-template-columns: 1fr; }
   .causes__inner { grid-auto-columns: calc((100% - 1.5rem) / 2); }
   .footer__grid { grid-template-columns: 1fr 1fr; }
 }
@@ -421,79 +344,32 @@ h2 { font-size: clamp(2rem, 3.8vw, 3.1rem); }
   .nav__links a { padding: 1rem 4%; border-top: 1px solid var(--line); }
   .nav__dot { display: none; }
   .only-mobile { display: block; }
-  .hero__meta { gap: 2rem; margin-top: 2.5rem; }
-  .bento__a, .bento__d { min-height: 200px; height: 200px; }
-  .bento__c { height: 120px; }
-  .price-pill { flex-direction: column; gap: .2rem; border-radius: var(--r); text-align: center; }
-  .story__card, .donate__card { padding: 2rem 1.4rem; }
+  .story__card { padding: 2rem 1.4rem; }
   .story__img { height: 260px; }
   .mission__img { min-height: 340px; }
   .causes__inner { grid-auto-columns: 86%; }
-  .gallery__grid { grid-template-columns: 1fr 1fr; grid-template-rows: 200px 160px 160px; grid-template-areas: "g1 g1" "g2 g3" "g4 g5"; }
   .footer__grid { grid-template-columns: 1fr; }
 }
 
 /* =========================================================
    HERO BENTO — each piece floats its own way
    ========================================================= */
-.piece--grow { flex: 1; display: flex; }
-.piece--grow > .piece__layer, .piece--grow > .piece__layer > .piece__layer { flex: 1; display: flex; }
-.piece__layer { will-change: transform; }
 
 /* 1. kids photo: slow bob + lean */
-.float-a { animation: floatA 6s ease-in-out infinite; }
-@keyframes floatA { 0%,100% { transform: translateY(0) rotate(-1deg); } 50% { transform: translateY(-12px) rotate(1deg); } }
 /* 2. price pill: side-to-side sway */
-.float-b { animation: floatB 4.6s ease-in-out infinite; }
-@keyframes floatB { 0%,100% { transform: translateX(-7px) rotate(-2deg); } 50% { transform: translateX(7px) rotate(2deg); } }
 /* 3. packing photo: diagonal drift */
-.float-c { animation: floatC 7.4s ease-in-out -2s infinite; }
-@keyframes floatC { 0%,100% { transform: translate(0,0); } 33% { transform: translate(8px,-6px); } 66% { transform: translate(-5px,6px); } }
 /* 4. journey card: rock like a hanging sign */
-.float-d { animation: floatD 5.4s ease-in-out -1s infinite; transform-origin: 50% 0; }
-@keyframes floatD { 0%,100% { transform: rotate(-2.2deg) translateY(0); } 50% { transform: rotate(2.2deg) translateY(-6px); } }
 /* 5. big child photo: breathe (scale) + sink */
-.float-e { animation: floatE 8s ease-in-out -3s infinite; }
-@keyframes floatE { 0%,100% { transform: scale(1) translateY(0); } 50% { transform: scale(1.03) translateY(10px); } }
 
 /* Ken Burns inside each photo, different directions */
-.kb-a .ph__img { animation: kbA 14s ease-in-out infinite alternate; }
-.kb-c .ph__img { animation: kbC 11s ease-in-out infinite alternate; }
-.kb-d .ph__img { animation: kbD 16s ease-in-out infinite alternate; }
-@keyframes kbA { from { transform: scale(1) translateX(-3%); } to { transform: scale(1.08) translateX(3%); } }
-@keyframes kbC { from { transform: scale(1.12); } to { transform: scale(1) translateY(-3%); } }
-@keyframes kbD { from { transform: scale(1.02) translateY(3%); } to { transform: scale(1.1) translateY(-3%); } }
 
 /* =========================================================
    HERO = exactly one screen on desktop
    (nav 88px + hero + orange band all fit in the first view)
    ========================================================= */
 @media (min-width: 1025px) {
-  .hero {
-    height: calc(100svh - 88px - 104px);
-    min-height: 430px;
-    padding-block: clamp(1rem, 3vh, 2.5rem) clamp(.5rem, 2vh, 2rem);
-    gap: clamp(2.5rem, 5vw, 6rem);
-    grid-template-columns: 1fr 1fr;
-  }
-  .split { font-size: clamp(2.3rem, min(4.4vw, 8vh), 4rem); margin: clamp(.6rem, 2vh, 1.4rem) 0 clamp(.8rem, 2.4vh, 1.5rem); }
-  .lead { font-size: clamp(.95rem, 1.9vh, 1.12rem); max-width: 540px; margin-bottom: clamp(1.2rem, 3.4vh, 2.4rem); }
-  .hero__meta { margin-top: clamp(1.4rem, 5vh, 4rem); }
 
   /* photo grid scales with screen height so it never overflows */
-  .bento { height: 100%; max-height: 640px; align-self: center; }
-  .bento__col { height: 100%; }
-  .bento .piece:not(.piece--grow) { flex: none; }
-  .bento__a { height: clamp(150px, 29vh, 330px); }
-  .bento__c { height: auto; }
-  .bento__col:first-child .piece:last-child { flex: 1; display: flex; min-height: 0; }
-  .bento__col:first-child .piece:last-child > .piece__layer,
-  .bento__col:first-child .piece:last-child > .piece__layer > .piece__layer { flex: 1; display: flex; }
-  .bento__col:first-child .piece:last-child .ph { flex: 1; min-height: 100px; }
-  .bento__d { min-height: 0; }
-  .journey { min-height: 0; padding: clamp(1rem, 2.2vh, 1.5rem) 1.5rem; }
-  .journey__top { margin-bottom: clamp(.6rem, 1.8vh, 1.3rem); }
-  .price-pill { padding-block: clamp(.7rem, 1.6vh, 1rem); }
 
   .marquee-wrap { margin-block: -2.5rem 3.5rem; }
 }
@@ -506,4 +382,151 @@ h2 { font-size: clamp(2rem, 3.8vw, 3.1rem); }
 .aurora__blur { filter: blur(70px); opacity: .55; }
 @media (max-width: 760px) {
   .aurora__blur { filter: blur(45px); opacity: .45; }
+}
+
+/* =========================================================
+   NOTCHED DESIGN — cut-out shapes (see lib/shapes.ts)
+   ========================================================= */
+h2 em, .hero2__title em { font-style: normal; color: var(--orange); }
+.section-sub { color: var(--muted); margin-top: .7rem; }
+
+/* ---------- Hero ---------- */
+.hero2 { display: flex; flex-direction: column; gap: clamp(1rem, 2.6vh, 1.8rem); padding-block: clamp(1rem, 3vh, 2.2rem) 1rem; }
+.hero2__head { position: relative; display: flex; flex-direction: column; align-items: center; }
+.hero2__title {
+  width: 100%; margin-top: clamp(.5rem, 1.6vh, 1rem);
+  font-size: clamp(2.4rem, min(5.2vw, 8.5vh), 4.8rem); line-height: 1.05; letter-spacing: -.025em;
+}
+.hero2__line { display: block; }
+.hero2__line:first-child { text-align: center; }
+.hero2__line:last-child { text-align: left; }
+.hero2__lead { position: absolute; right: 0; bottom: .5em; max-width: 340px; color: var(--muted); font-size: .95rem; line-height: 1.55; }
+
+.hero2__stage { position: relative; flex: 1; min-height: 240px; }
+.hero2__frame { position: absolute; inset: 0; overflow: hidden; border-radius: 28px; background: linear-gradient(135deg, #ffe2c4, #ffc994); }
+.hero2__img { position: absolute; inset: 0; will-change: transform; }
+.hero2__img img { object-fit: cover; }
+.hero2__frame::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(to top, rgba(27,27,27,.28), transparent 45%);
+}
+/* sits in the V-notch (notch is 64px deep) */
+.hero2__ctas {
+  position: absolute; top: 0; left: 50%; transform: translateX(-50%); z-index: 2;
+  height: 64px; display: flex; align-items: center; gap: .8rem; white-space: nowrap;
+}
+.ghost-btn {
+  padding: .6rem 1.3rem; border-radius: 99px; border: 1.5px solid var(--ink);
+  font-size: .92rem; font-weight: 500; background: rgba(255,255,255,.5);
+  transition: background .25s, color .25s;
+}
+.ghost-btn:hover { background: var(--ink); color: #fff; }
+/* sit in the bottom cut-out corners (tabs are min(310px, 25%) × 76px) */
+.hero2__badge {
+  position: absolute; bottom: 0; z-index: 2; width: min(310px, 25%); height: 76px;
+  display: flex; align-items: center; gap: .8rem; padding-inline: .2rem;
+}
+.hero2__badge--l { left: 0; }
+.hero2__badge--r { right: 0; justify-content: flex-end; text-align: right; }
+.hero2__badge strong { display: block; font-size: 1.5rem; font-weight: 600; line-height: 1.05; }
+.hero2__badge small { color: var(--muted); font-size: .8rem; }
+.hero2__badge .avatars img, .hero2__badge .avatars__plus { width: 38px; height: 38px; }
+
+/* ---------- Cards with a label pill in a bottom notch (notch = 72% × 40px) ---------- */
+.card-media { position: relative; }
+.card-notch { position: relative; }
+.card-pill {
+  position: absolute; left: 50%; bottom: 4px; transform: translateX(-50%);
+  width: calc(72% - 10px); height: 32px; padding-inline: .8rem;
+  display: flex; align-items: center; justify-content: center;
+  background: #fff; border: 1px solid var(--line); border-radius: 99px;
+  box-shadow: 0 8px 20px -10px rgba(0,0,0,.3);
+  font-size: .82rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.card-pill b { color: var(--orange-deep); font-weight: 700; margin-right: .25em; }
+.cause .card-media { margin-bottom: 1.2rem; }
+
+/* Causes: staggered heights */
+.causes__inner { align-items: start; padding-bottom: 4.5rem; }
+.cause:nth-child(4n + 2) { margin-top: 2.4rem; }
+.cause:nth-child(4n + 3) { margin-top: 1rem; }
+.cause:nth-child(4n + 4) { margin-top: 3.4rem; }
+
+/* Gallery: tall staggered cards */
+.gallery2 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.2rem; align-items: start; padding-block: 2rem 3rem; }
+.gallery2__item--1 { margin-top: 3rem; }
+.gallery2__item--2 { margin-top: 1.2rem; }
+.gallery2__item--3 { margin-top: 4.2rem; }
+.gallery2__ph { height: clamp(300px, 32vw, 440px); }
+.gallery2 .card-media { will-change: transform; }
+
+/* ---------- Donate: dark card with a raised folder tab (tab height 60px) ---------- */
+.donate2 {
+  position: relative; overflow: hidden;
+  background: var(--ink); color: #fff; border-radius: 28px;
+  padding: 2.5rem 3.5rem 3.5rem;
+}
+.donate2::after {
+  content: ""; position: absolute; width: 380px; height: 380px; border-radius: 50%;
+  background: var(--orange); filter: blur(120px); opacity: .32; right: -120px; top: -60px;
+  animation: blobMove 9s ease-in-out infinite alternate;
+}
+.donate2 > * { position: relative; z-index: 1; }
+.donate2__tab { text-align: center; max-width: 640px; margin: 0 auto 3rem; }
+.donate2__tab h2 { margin: .9rem 0 .5rem; }
+.donate2__tab p { color: #b9b9b9; }
+.donate2__body { display: grid; grid-template-columns: 1.1fr 1fr; gap: 3.5rem; align-items: center; }
+.donate2__points { display: grid; gap: 1.5rem; }
+.point { display: grid; grid-template-columns: 48px 1fr; gap: 1rem; align-items: start; }
+.point__icon { width: 48px; height: 48px; border-radius: 14px; background: rgba(247,134,27,.14); color: var(--orange); display: grid; place-items: center; }
+.point__icon svg { width: 22px; height: 22px; }
+.point h4 { font-size: 1.1rem; font-weight: 600; }
+.point p { color: #a9a9a9; font-size: .9rem; }
+
+/* footer socials */
+.footer .follow__icons { margin-top: 1.2rem; }
+.footer .follow__icons a { display: grid; margin: 0; color: var(--ink); }
+.footer .follow__icons a.is-orange, .footer .follow__icons a:hover { color: #fff; transform: none; }
+
+/* ---------- Desktop: landing fits exactly one screen ---------- */
+@media (min-width: 1025px) {
+  .hero2 { height: calc(100svh - 88px - 104px); min-height: 440px; }
+}
+
+/* ---------- Tablet / mobile ---------- */
+@media (max-width: 1024px) {
+  .hero2__stage { flex: none; height: 56vh; min-height: 380px; }
+  .gallery2 { grid-template-columns: repeat(2, 1fr); }
+  .gallery2__item--1 { margin-top: 2.5rem; }
+  .gallery2__item--2 { margin-top: 0; }
+  .gallery2__item--3 { margin-top: 2.5rem; }
+  .donate2__body { grid-template-columns: 1fr; gap: 2.5rem; }
+}
+@media (max-width: 760px) {
+  .hero2__line, .hero2__line:first-child, .hero2__line:last-child { text-align: center; }
+  .hero2__lead { position: static; text-align: center; margin-top: .9rem; max-width: 420px; }
+  .hero2__stage { height: 62vh; min-height: 360px; }
+  .hero2__ctas { height: 58px; gap: .4rem; }
+  .hero2__ctas .cta-btn__label, .ghost-btn { padding: .5rem 1rem; font-size: .85rem; }
+  /* no corner tabs on small screens: badges float on the photo instead */
+  .hero2__badge {
+    width: auto; height: auto; bottom: 10px; padding: .45rem .7rem; gap: .5rem;
+    background: rgba(255,255,255,.92); border-radius: 14px; box-shadow: 0 8px 20px -10px rgba(0,0,0,.3);
+  }
+  .hero2__badge--l { left: 10px; }
+  .hero2__badge--r { right: 10px; }
+  .hero2__badge--r .avatars { display: none; }
+  .hero2__badge strong { font-size: 1.15rem; }
+  .hero2__badge .avatars img, .hero2__badge .avatars__plus { width: 30px; height: 30px; }
+  .cause:nth-child(n) { margin-top: 0; }
+  .causes__inner { padding-bottom: 2rem; }
+  .gallery2__ph { height: 240px; }
+  .donate2 { padding: 2rem 1.4rem 2.2rem; }
+  .donate2__tab { margin-bottom: 2rem; }
+}
+@media (max-width: 760px) {
+  .gallery2 .card-pill__place { display: none; }
+  .gallery2 .card-pill b { margin: 0; }
+  .gallery2 .card-pill { font-size: .76rem; }
+  .hero2__ctas .ghost-btn { padding: .5rem .95rem; }
 }

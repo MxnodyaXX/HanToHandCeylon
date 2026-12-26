@@ -42,7 +42,7 @@ export function Providers({ children }: { children: ReactNode }) {
               aria-hidden="true"
             >
               <motion.div initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.8 }}>
-                <Image src="/logo.png" alt="" width={158} height={100} priority className="loader__logo" />
+                <Image src="/logo.png" alt="" width={158} height={100} preload className="loader__logo" />
               </motion.div>
               <div className="loader__oranges">
                 <i /> <i /> <i />

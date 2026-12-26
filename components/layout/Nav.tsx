@@ -50,7 +50,7 @@ export function Nav() {
         </nav>
 
         <a href="#home" className="nav__logo" aria-label="Hand to Hand Ceylon home">
-          <Image src="/logo.png" alt="Hand to Hand Ceylon" width={89} height={56} priority />
+          <Image src="/logo.png" alt="Hand to Hand Ceylon" width={89} height={56} preload />
         </a>
 
         <div className="nav__right">

@@ -6,6 +6,7 @@ import { motion } from "motion/react";
 import { contact } from "@/data/site";
 import { Arrow } from "@/components/ui/Icons";
 import { Reveal } from "@/components/ui/motion";
+import { Socials } from "@/components/ui/Socials";
 
 export function Footer() {
   const [sent, setSent] = useState(false);
@@ -21,6 +22,7 @@ export function Footer() {
         <Reveal className="footer__brand">
           <Image src="/logo.png" alt="Hand to Hand Ceylon" width={114} height={72} />
           <p>Together, hand in hand, we lift Sri Lanka — one family, one school, one village at a time.</p>
+          <Socials />
         </Reveal>
         <Reveal delay={0.08}>
           <h4>Menu</h4>

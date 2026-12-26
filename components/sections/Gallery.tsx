@@ -1,36 +1,50 @@
 "use client";
 
+import { useRef } from "react";
+import { motion, useScroll, useTransform, type MotionValue } from "motion/react";
 import { gallery } from "@/data/site";
+import { pillShape } from "@/lib/shapes";
+import { Notched } from "@/components/ui/Notched";
 import { Item, Photo, Reveal, Stagger } from "@/components/ui/motion";
 
-export function Gallery() {
+// Each card drifts at its own speed while the section scrolls past (px over the whole pass)
+const drift = [-36, 24, -14, 40];
+
+function Card({ item, i, progress }: { item: (typeof gallery)[number]; i: number; progress: MotionValue<number> }) {
+  const y = useTransform(progress, [0, 1], [drift[i % drift.length], -drift[i % drift.length]]);
   return (
-    <section className="gallery container" id="gallery">
+    <Item className={`gallery2__item gallery2__item--${i}`}>
+      <motion.div className="card-media" style={{ y }}>
+        <Notched shape={pillShape} className="card-notch">
+          <Photo src={item.img} className="gallery2__ph" sizes="(max-width: 760px) 50vw, 300px" />
+        </Notched>
+        <span className="card-pill">
+          <b>{item.title}</b>
+          <span className="card-pill__place"> · {item.place}</span>
+        </span>
+      </motion.div>
+    </Item>
+  );
+}
+
+export function Gallery() {
+  const ref = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
+
+  return (
+    <section className="gallery container" id="gallery" ref={ref}>
       <Reveal className="section-top section-top--center">
         <span className="tag">Gallery</span>
         <h2>
-          Moments of Kindness, <br />
+          Moments of <em>Kindness</em>, <br />
           Hand to Hand
         </h2>
+        <p className="section-sub">Real moments from our campaigns across the island.</p>
       </Reveal>
-      <Stagger className="gallery__grid" gap={0.1}>
-        <Item className="g1">
-          <Photo src={gallery[0]} className="g-ph" sizes="500px" />
-        </Item>
-        <Item className="g2">
-          <Photo src={gallery[1]} className="g-ph" sizes="350px" />
-        </Item>
-        <Item className="g3 gallery__orange">
-          <small>01</small>
-          <h3>Food Drive, Kandy</h3>
-          <p>800 ration packs delivered in one weekend.</p>
-        </Item>
-        <Item className="g4">
-          <Photo src={gallery[2]} className="g-ph" sizes="350px" />
-        </Item>
-        <Item className="g5">
-          <Photo src={gallery[3]} className="g-ph" sizes="350px" />
-        </Item>
+      <Stagger className="gallery2" gap={0.12}>
+        {gallery.map((g, i) => (
+          <Card key={g.title} item={g} i={i} progress={scrollYProgress} />
+        ))}
       </Stagger>
     </section>
   );
