@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useRef, type ReactNode } from "react";
+import { Fragment, useRef } from "react";
 import { motion, useScroll, useTransform } from "motion/react";
 import { campaigns, images } from "@/data/site";
 import { heroShape } from "@/lib/shapes";
@@ -9,17 +9,35 @@ import { useLoaded } from "@/components/layout/Providers";
 import { Notched } from "@/components/ui/Notched";
 import { Counter, CtaButton, ease } from "@/components/ui/motion";
 
-/* A headline line that sweeps in from one side with a soft motion blur. */
-function Sweep({ children, from, show, delay }: { children: ReactNode; from: "left" | "right"; show: boolean; delay: number }) {
+/* Smooth ease-in-out: starts gently, speeds up, then settles softly. */
+const inOut = [0.65, 0, 0.35, 1] as const;
+
+type Word = { t: string; em?: boolean };
+
+/* A headline line whose words glide in one by one from one side, with a soft motion blur. */
+function Sweep({ words, from, show, delay }: { words: Word[]; from: "left" | "right"; show: boolean; delay: number }) {
+  const dir = from === "left" ? -1 : 1;
+  // the word that travels furthest leads, so words never cross each other
+  const order = from === "left" ? words.map((_, i) => words.length - 1 - i) : words.map((_, i) => i);
   return (
-    <motion.span
-      className="hero2__line"
-      initial={{ opacity: 0, x: from === "left" ? -90 : 90, filter: "blur(14px)" }}
-      animate={show ? { opacity: 1, x: 0, filter: "blur(0px)" } : {}}
-      transition={{ duration: 1.1, ease, delay }}
-    >
-      {children}
-    </motion.span>
+    <span className="hero2__line">
+      {words.map((w, i) => {
+        const Tag = w.em ? motion.em : motion.span;
+        return (
+          <Fragment key={w.t}>
+            <Tag
+              className="hero2__word"
+              initial={{ opacity: 0, x: `${dir * 45}vw`, filter: "blur(12px)" }}
+              animate={show ? { opacity: 1, x: 0, filter: "blur(0px)" } : {}}
+              transition={{ duration: 1.5, ease: inOut, delay: delay + order[i] * 0.12 }}
+            >
+              {w.t}
+            </Tag>
+            {i < words.length - 1 && " "}
+          </Fragment>
+        );
+      })}
+    </span>
   );
 }
 
@@ -46,12 +64,8 @@ export function Hero() {
         </motion.span>
 
         <h1 className="hero2__title">
-          <Sweep from="right" show={loaded} delay={0.2}>
-            Your <em>Kindness</em> is
-          </Sweep>
-          <Sweep from="left" show={loaded} delay={0.35}>
-            Their <em>Opportunity</em>
-          </Sweep>
+          <Sweep from="right" show={loaded} delay={0.15} words={[{ t: "Your" }, { t: "Kindness", em: true }, { t: "is" }]} />
+          <Sweep from="left" show={loaded} delay={0.3} words={[{ t: "Their" }, { t: "Opportunity", em: true }]} />
         </h1>
 
         <motion.p className="hero2__lead" {...fadeIn(loaded, 0.55)}>
