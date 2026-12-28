@@ -1,5 +1,3 @@
-import { Nav } from "@/components/layout/Nav";
-import { Footer } from "@/components/layout/Footer";
 import { Hero } from "@/components/sections/Hero";
 import { Marquee } from "@/components/sections/Marquee";
 import { Mission } from "@/components/sections/Mission";
@@ -11,19 +9,15 @@ import { Donate } from "@/components/sections/Donate";
 
 export default function Home() {
   return (
-    <>
-      <Nav />
-      <main>
-        <Hero />
-        <Marquee />
-        <Mission />
-        <Causes />
-        <Story />
-        <Gallery />
-        <Testimonials />
-        <Donate />
-      </main>
-      <Footer />
-    </>
+    <main>
+      <Hero />
+      <Marquee />
+      <Mission />
+      <Causes />
+      <Story />
+      <Gallery />
+      <Testimonials />
+      <Donate />
+    </main>
   );
 }

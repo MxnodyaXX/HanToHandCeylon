@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useState, type FormEvent } from "react";
 import { motion } from "motion/react";
 import { contact } from "@/data/site";
@@ -17,7 +18,7 @@ export function Footer() {
   };
 
   return (
-    <footer className="footer" id="contact">
+    <footer className="footer">
       <div className="container footer__grid">
         <Reveal className="footer__brand">
           <Image src="/logo.png" alt="Hand to Hand Ceylon" width={114} height={72} />
@@ -26,14 +27,15 @@ export function Footer() {
         </Reveal>
         <Reveal delay={0.08}>
           <h4>Menu</h4>
-          <a href="#about">About Us</a>
-          <a href="#causes">Donation</a>
-          <a href="#gallery">Gallery</a>
-          <a href="#donate">Volunteer</a>
+          <Link href="/about">About Us</Link>
+          <Link href="/projects">Projects</Link>
+          <Link href="/gallery">Gallery</Link>
+          <Link href="/donations">Donations</Link>
+          <Link href="/contact">Contact Us</Link>
         </Reveal>
         <Reveal delay={0.16}>
           <h4>Contact</h4>
-          <p>{contact.city}</p>
+          <p>{contact.address}</p>
           <a href={`mailto:${contact.email}`}>{contact.email}</a>
           <a href={`tel:${contact.phone.replace(/\s/g, "")}`}>{contact.phone}</a>
         </Reveal>

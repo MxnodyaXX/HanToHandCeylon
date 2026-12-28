@@ -67,3 +67,21 @@ export const pillShape: Shape = (w, h) => {
   const r = 20, c = w / 2, pw = w * 0.36, ph = 40, s = 12;
   return [[0, 0, r], [w, 0, r], [w, h, r], [c + pw + s, h, 12], [c + pw, h - ph, 14], [c - pw, h - ph, 14], [c - pw - s, h, 12], [0, h, r]];
 };
+
+/**
+ * Photo with a square bite taken out of the top-right corner (a round badge sits in it).
+ * CSS mirror: bite = 116px (84px under 700px wide).
+ */
+export const cornerShape: Shape = (w, h) => {
+  const r = 26, b = w < 700 ? 84 : 116;
+  return [[0, 0, r], [w - b, 0, 22], [w - b, b, 26], [w, b, 22], [w, h, r], [0, h, r]];
+};
+
+/**
+ * Wide frame with a short tab cut down from the top-left (a label sits in it).
+ * CSS mirror: tab = min(300px, 46%) wide × 58px tall.
+ */
+export const labelShape: Shape = (w, h) => {
+  const r = 26, tw = Math.min(300, w * 0.46), th = 58;
+  return [[0, th, r], [tw, th, 22], [tw + 34, 0, 22], [w, 0, r], [w, h, r], [0, h, r]];
+};

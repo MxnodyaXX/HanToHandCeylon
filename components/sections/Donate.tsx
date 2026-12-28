@@ -58,7 +58,7 @@ export function Donate() {
             <input type="checkbox" checked={monthly} onChange={(e) => setMonthly(e.target.checked)} />
             <span>Make it monthly</span>
           </label>
-          <CtaButton href="#contact" variant="white" size="lg">
+          <CtaButton href="/donations" variant="white" size="lg">
             Give{" "}
             <AnimatePresence mode="popLayout" initial={false}>
               <motion.span

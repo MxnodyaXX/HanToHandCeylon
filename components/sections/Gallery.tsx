@@ -5,7 +5,7 @@ import { motion, useScroll, useTransform, type MotionValue } from "motion/react"
 import { gallery } from "@/data/site";
 import { pillShape } from "@/lib/shapes";
 import { Notched } from "@/components/ui/Notched";
-import { Item, Photo, Reveal, Stagger } from "@/components/ui/motion";
+import { CtaButton, Item, Photo, Reveal, Stagger } from "@/components/ui/motion";
 
 // Each card drifts at its own speed while the section scrolls past (px over the whole pass)
 const drift = [-36, 24, -14, 40];
@@ -46,6 +46,9 @@ export function Gallery() {
           <Card key={g.title} item={g} i={i} progress={scrollYProgress} />
         ))}
       </Stagger>
+      <Reveal className="section-more">
+        <CtaButton href="/gallery">View Full Gallery</CtaButton>
+      </Reveal>
     </section>
   );
 }

@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { Fragment, useRef } from "react";
 import { motion, useScroll, useTransform } from "motion/react";
 import { campaigns, images } from "@/data/site";
@@ -89,9 +90,9 @@ export function Hero() {
         {/* sits in the V-notch */}
         <div className="hero2__ctas">
           <CtaButton href="#donate">Donate Now</CtaButton>
-          <a href="#about" className="ghost-btn">
+          <Link href="/about" className="ghost-btn">
             About Us
-          </a>
+          </Link>
         </div>
 
         {/* sit in the bottom cut-out corners */}

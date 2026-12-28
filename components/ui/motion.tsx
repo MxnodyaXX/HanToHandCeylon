@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useEffect, useRef, type ReactNode, type MouseEvent } from "react";
 import {
   animate,
@@ -16,6 +17,8 @@ import { burst } from "@/lib/burst";
 import { Arrow } from "./Icons";
 
 export const ease = [0.2, 0.7, 0.2, 1] as const;
+
+const MotionLink = motion.create(Link);
 
 /* ---------- Fade-up on scroll ---------- */
 export function Reveal({
@@ -243,21 +246,32 @@ export function CtaButton({
     .filter(Boolean)
     .join(" ");
 
-  return (
-    <motion.a
-      href={href}
-      className={cls}
-      {...mag}
-      whileTap={{ scale: 0.94 }}
-      onClick={(e) => {
-        burst(e.clientX, e.clientY, 8);
-        onClick?.();
-      }}
-    >
+  const props = {
+    className: cls,
+    ...mag,
+    whileTap: { scale: 0.94 },
+    onClick: (e: MouseEvent) => {
+      burst(e.clientX, e.clientY, 8);
+      onClick?.();
+    },
+  };
+  const inner = (
+    <>
       <span className="cta-btn__label">{children}</span>
       <span className="cta-btn__icon">
         <Arrow />
       </span>
+    </>
+  );
+
+  // "#section" links stay on the page (smooth-scrolled by Lenis); "/page" links use Next's router
+  return href.startsWith("#") ? (
+    <motion.a href={href} {...props}>
+      {inner}
     </motion.a>
+  ) : (
+    <MotionLink href={href} {...props}>
+      {inner}
+    </MotionLink>
   );
 }

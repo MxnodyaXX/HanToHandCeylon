@@ -32,7 +32,7 @@ export function Story() {
             </p>
           </Item>
           <Item>
-            <CtaButton href="#donate" variant="white">
+            <CtaButton href="/donations" variant="white">
               Help Another Family
             </CtaButton>
           </Item>

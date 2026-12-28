@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useRef } from "react";
 import { motion } from "motion/react";
 import { campaigns, lkr } from "@/data/site";
@@ -46,6 +47,9 @@ export function Causes() {
             </h2>
           </Reveal>
           <Reveal className="arrows" delay={0.15}>
+            <Link href="/projects" className="text-link">
+              All projects
+            </Link>
             <RoundBtn dir={-1} onClick={() => slide(-1)} />
             <RoundBtn dir={1} onClick={() => slide(1)} orange />
           </Reveal>

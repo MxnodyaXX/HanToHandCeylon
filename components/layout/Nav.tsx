@@ -1,6 +1,8 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { motion } from "motion/react";
 import { navLinks } from "@/data/site";
@@ -9,25 +11,25 @@ import { useLoaded } from "@/components/layout/Providers";
 
 export function Nav() {
   const loaded = useLoaded();
+  const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
-  const [active, setActive] = useState("#home");
 
   useEffect(() => {
     const onScroll = () => setScrolled(scrollY > 10);
     onScroll();
     addEventListener("scroll", onScroll, { passive: true });
-
-    const io = new IntersectionObserver(
-      (entries) => entries.forEach((e) => e.isIntersecting && setActive("#" + e.target.id)),
-      { rootMargin: "-45% 0px -50% 0px" }
-    );
-    document.querySelectorAll("main section[id]").forEach((s) => io.observe(s));
-    return () => {
-      removeEventListener("scroll", onScroll);
-      io.disconnect();
-    };
+    return () => removeEventListener("scroll", onScroll);
   }, []);
+
+  // close the mobile menu whenever the page changes
+  const [lastPath, setLastPath] = useState(pathname);
+  if (lastPath !== pathname) {
+    setLastPath(pathname);
+    setOpen(false);
+  }
+
+  const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
 
   return (
     <motion.header
@@ -39,28 +41,28 @@ export function Nav() {
       <div className="container nav__inner">
         <nav className={`nav__links ${open ? "open" : ""}`}>
           {navLinks.map((l) => (
-            <a key={l.href} href={l.href} className={active === l.href ? "active" : ""} onClick={() => setOpen(false)}>
+            <Link key={l.href} href={l.href} className={isActive(l.href) ? "active" : ""}>
               {l.label}
-              {active === l.href && <motion.span layoutId="navDot" className="nav__dot" />}
-            </a>
+              {isActive(l.href) && <motion.span layoutId="navDot" className="nav__dot" />}
+            </Link>
           ))}
-          <a href="#contact" className="only-mobile" onClick={() => setOpen(false)}>
+          <Link href="/contact" className={`only-mobile ${isActive("/contact") ? "active" : ""}`}>
             Contact Us
-          </a>
+          </Link>
         </nav>
 
-        <a href="#home" className="nav__logo" aria-label="Hand to Hand Ceylon home">
+        <Link href="/" className="nav__logo" aria-label="Hand to Hand Ceylon home">
           <Image src="/logo.png" alt="Hand to Hand Ceylon" width={89} height={56} preload />
-        </a>
+        </Link>
 
         <div className="nav__right">
-          <a href="#contact" className="nav__contact">
+          <Link href="/contact" className={`nav__contact ${isActive("/contact") ? "active" : ""}`}>
             Contact Us
-          </a>
-          <CtaButton href="#donate" hideLabelOnMobile>
+          </Link>
+          <CtaButton href="/donations" hideLabelOnMobile>
             Donate Now
           </CtaButton>
-          <button className={`nav__toggle ${open ? "open" : ""}`} aria-label="Menu" onClick={() => setOpen(!open)}>
+          <button className={`nav__toggle ${open ? "open" : ""}`} aria-label="Menu" aria-expanded={open} onClick={() => setOpen(!open)}>
             <span />
             <span />
           </button>
